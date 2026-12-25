@@ -10,6 +10,12 @@ from flask import Flask, jsonify, request
 VT = "https://www.virustotal.com/api/v3"
 WORDS = ("login", "signin", "secure", "verify", "account", "update", "password", "bank")
 app = Flask(__name__, static_folder="../frontend", static_url_path="")
+@app.before_request
+def require_password():
+    password = os.environ.get("APP_PASSWORD")
+    auth = request.authorization
+    if password and (not auth or (auth.password or "").encode() != password.encode()):
+        return "Password required", 401, {"WWW-Authenticate": 'Basic realm="Private"'}
 
 
 def vt(method, path, **kwargs):
