@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is this link safe?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><h1>Is this link safe?</h1><div class="shield" aria-hidden="true">🛡️</div></header>
+  <p class="muted">Paste a link to check it for signs of phishing. We check it with VirusTotal, so don’t paste private links.</p>
+  <form id="form">
+    <input id="url" aria-label="Link to check" placeholder="https://example.com" maxlength="2000" required>
+    <button id="btn">Check link</button>
+  </form>
+  <p id="status" role="status"></p>
+  <section id="result" hidden>
+    <h2>Link X-ray: tap a piece</h2>
+    <div id="pieces"></div>
+    <p id="explain" class="muted">The purple piece is the real domain.</p>
+    <div class="meter"><div id="bar"></div></div>
+    <p id="risk"></p>
+    <div id="card"><h3 id="verdict"></h3><ul id="reasons"></ul><p id="advice" class="muted"></p></div>
+  </section>
+  <h2>Recent checks</h2>
+  <ul id="recent"></ul>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
